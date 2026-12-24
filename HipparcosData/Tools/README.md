@@ -7,6 +7,7 @@ This folder contains Python scripts for managing the HYG star catalog conversion
 | Script | Purpose | When to Use |
 |--------|---------|-------------|
 | **convert_hyg.py** | Converts HYG CSV to binary catalogs | When HYG CSV is updated or format changes |
+| **build_tycho2_catalogs.py** | Builds expanded HYG + non-Hipparcos Tycho-2 CSV and 250k/400k binaries | After downloading or updating the cached Tycho-2 TSV sources |
 | **generate_catalog_jsons.py** | Creates JSON metadata for each .bin | After running convert_hyg.py |
 | **validate_catalog.py** | Validates binary catalog integrity | When checking catalog health, debugging issues |
 
@@ -64,6 +65,30 @@ python Tools\generate_catalog_jsons.py -i . -o .
 python Tools\validate_catalog.py hyg_v42.bin
 python Tools\check_json_files.py
 ```
+
+## Expanded HYG + Tycho-2 Workflow
+
+The cached CDS VizieR responses in `Tycho2/` contain `VTmag < 9.8` and the
+additional `9.8 <= VTmag <= 10.5` rows needed to reach 400k. Only Tycho rows
+without a HIP cross-match are candidates. Run from `HipparcosData`:
+
+```bash
+python Tools/build_tycho2_catalogs.py -o .
+python Tools/validate_catalog.py hyg_v42_tycho2_250k.bin
+python Tools/validate_catalog.py hyg_v42_tycho2_400k.bin
+```
+
+Outputs:
+- `hyg_v42_tycho2_400k.csv` - all valid HYG rows followed by non-Hipparcos
+  Tycho-2 rows sorted brightest-first by `VTmag`.
+- `hyg_v42_tycho2_250k.bin` and `hyg_v42_tycho2_400k.bin` - nested v6 catalogs;
+  every valid HYG row is included in both.
+
+Tycho photometry uses the CDS ReadMe transformations to approximate Johnson V
+and B-V. Distances are unknown and stored as zero. Keep
+`hyg_v42_tycho2_NOTICE.txt` with generated files: HYG is CC BY-SA 4.0 and
+Tycho-2 is CC BY-NC 3.0 IGO. The builder streams binary records and uses only
+the Python standard library.
 
 ## Validation Workflow (for generated catalogs)
 

@@ -1,0 +1,35 @@
+HYG v42 + Tycho-2 expanded star catalogs
+========================================
+
+These expanded CSV and binary files combine two separately licensed sources.
+
+HYG v42
+-------
+Source: Astronexus HYG Database
+Project: https://github.com/astronexus/HYG-Database
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+License text: https://creativecommons.org/licenses/by-sa/4.0/
+
+Tycho-2
+-------
+Source: The Tycho-2 Catalogue, CDS VizieR I/259/tyc2 (Hog+ 2000)
+Authors: Hog E., Fabricius C., Makarov V.V., Urban S., Corbin T.,
+         Wycoff G., Bastian U., Schwekendiek P., Wicenec A.
+References: 2000A&A...355L..27H and 2000A&A...357..367H
+Catalog: https://cdsarc.cds.unistra.fr/viz-bin/cat/I/259
+License: Creative Commons Attribution-NonCommercial 3.0 IGO (CC BY-NC 3.0 IGO)
+License text: https://creativecommons.org/licenses/by-nc/3.0/igo/
+
+The upstream Tycho-2 notice is preserved in Tycho2/ReadMe. Cached query responses
+and their full request URLs are preserved in Tycho2/. Distribution or use of the
+Tycho-derived portions must comply with CC BY-NC 3.0 IGO, including its
+noncommercial restriction. HYG-derived portions retain CC BY-SA 4.0 terms.
+
+Conversion notes
+----------------
+Only Tycho-2 rows without a HIP cross-match are added. Tycho VT/BT photometry is
+converted to approximate Johnson magnitudes using the CDS ReadMe formulas:
+V = VT - 0.090 * (BT - VT); B-V = 0.850 * (BT - VT).
+Tycho-only distance and spectral type are unknown. Full TYC identifiers and
+source BT/VT values are retained in the expanded CSV; the existing binary format
+stores HIP=0, DistancePc=0, and SpectralType=255 for these rows.

@@ -1,0 +1,27 @@
+Tycho-2 source data and derived catalogs
+========================================
+
+Source: The Tycho-2 Catalogue, CDS VizieR I/259/tyc2 (Hog+ 2000)
+Authors: Hog E., Fabricius C., Makarov V.V., Urban S., Corbin T.,
+         Wycoff G., Bastian U., Schwekendiek P., Wicenec A.
+References: 2000A&A...355L..27H and 2000A&A...357..367H
+Catalog: https://cdsarc.cds.unistra.fr/viz-bin/cat/I/259
+License: Creative Commons Attribution-NonCommercial 3.0 IGO (CC BY-NC 3.0 IGO)
+License text: https://creativecommons.org/licenses/by-nc/3.0/igo/
+The upstream license notice is preserved in ReadMe.
+
+Retrieved from the CDS VizieR mirror at vizier.cfa.harvard.edu on 2026-12-24:
+- tycho2_vt_lt_9_8.tsv: VTmag < 9.8
+- tycho2_vt_9_8_to_10_5.tsv: 9.8 <= VTmag <= 10.5
+Both queries request TYC1, TYC2, TYC3, HIP, RAmdeg, DEmdeg,
+pmRA, pmDE, BTmag and VTmag with -out.max=unlimited. Each response
+preserves its complete query URL in its #INFO request header.
+
+The second interval was required because the first contains 269,574 rows,
+including Hipparcos overlaps, rather than the initially estimated 370k-400k.
+The merged builder consumes the first interval and only as many rows from
+the second as are needed to produce the requested 400,000-star catalog.
+
+Derived files containing Tycho-2 data must retain this attribution and the
+CC BY-NC 3.0 IGO noncommercial restriction. HYG-derived rows also remain
+subject to the HYG Database's CC BY-SA 4.0 license and Astronexus attribution.

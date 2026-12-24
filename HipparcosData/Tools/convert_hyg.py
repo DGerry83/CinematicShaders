@@ -190,9 +190,11 @@ def parse_star(row):
         # Missing required field or bad number
         return None
 
-def write_catalog(filename, stars, display_name, hero_count=0, read_only=True):
+def write_catalog(filename, stars, display_name, hero_count=0, read_only=True, star_count=None):
     """
     Write stars to binary catalog file.
+
+    stars may be any iterable when star_count is supplied.
     
     Header format (256 bytes total):
     - Offset 0:   Magic (4 bytes) - 'STRC'
@@ -215,7 +217,10 @@ def write_catalog(filename, stars, display_name, hero_count=0, read_only=True):
     - DirectionX, DirectionY, DirectionZ, Magnitude (4 floats)
     - ColorR, ColorG, ColorB, Temperature (4 floats)
     """
-    
+    if star_count is None:
+        star_count = len(stars)
+
+    written_count = 0
     with open(filename, 'wb') as f:
         # Write header
         
@@ -234,7 +239,7 @@ def write_catalog(filename, stars, display_name, hero_count=0, read_only=True):
         f.write(struct.pack('<H', flags))
         
         # Star count (4 bytes)
-        f.write(struct.pack('<i', len(stars)))
+        f.write(struct.pack('<i', star_count))
         
         # Hero count (4 bytes) - actual count of stars with IsHero flag
         f.write(struct.pack('<i', hero_count))
@@ -265,10 +270,14 @@ def write_catalog(filename, stars, display_name, hero_count=0, read_only=True):
         for star in stars:
             hip_id, dist_pc, spectral_enum, flags, dx, dy, dz, mag, r, g, b, temp = star
             f.write(struct.pack('<ifiiffffffff', hip_id, dist_pc, spectral_enum, flags, dx, dy, dz, mag, r, g, b, temp))
-    
+            written_count += 1
+
+    if written_count != star_count:
+        raise ValueError(f"Expected {star_count} stars but wrote {written_count} to {filename}")
+
     file_size = os.path.getsize(filename)
-    expected_size = HEADER_SIZE + (len(stars) * STAR_SIZE)
-    print(f"Wrote {len(stars)} stars to {filename}")
+    expected_size = HEADER_SIZE + (star_count * STAR_SIZE)
+    print(f"Wrote {star_count} stars to {filename}")
     print(f"  File size: {file_size} bytes (expected: {expected_size})")
 
 def main():
